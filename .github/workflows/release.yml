@@ -28,7 +28,7 @@ jobs:
         run: npm --prefix frontend run build
       - name: Bundle Python engine with PyInstaller
         run: |
-          pyinstaller --noconfirm --clean --onefile --noconsole `
+          pyinstaller --noconfirm --clean --onedir --noconsole `
             --name lurelens-engine `
             --icon electron/icon.ico `
             --distpath dist-engine `

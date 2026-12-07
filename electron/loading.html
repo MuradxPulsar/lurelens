@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LureLens by CaspCore</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        background-color: #0b0e14;
+        color: #e6eaf0;
+        font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        user-select: none;
+        -webkit-font-smoothing: antialiased;
+      }
+      .shell {
+        width: 100%;
+        max-width: 480px;
+        padding: 32px 24px;
+        text-align: center;
+      }
+      .mark {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 18px;
+      }
+      .title {
+        font-size: 16px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        color: #e6eaf0;
+        margin: 0 0 6px;
+      }
+      .status-row {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 13px;
+        color: #9aa4b2;
+        margin-top: 8px;
+      }
+      .spinner {
+        width: 14px;
+        height: 14px;
+        border: 2px solid #222a36;
+        border-top-color: #3b82f6;
+        border-radius: 50%;
+        animation: ll-spin 0.8s linear infinite;
+      }
+      @keyframes ll-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .spinner {
+          animation: none;
+          border-top-color: #3b82f6;
+          border-right-color: #3b82f6;
+        }
+      }
+      .error-box {
+        display: none;
+        margin-top: 20px;
+        padding: 14px 16px;
+        background-color: #11151c;
+        border: 1px solid #ef4444;
+        border-radius: 6px;
+        text-align: left;
+      }
+      .error-box.visible {
+        display: block;
+      }
+      .error-title {
+        font-size: 13px;
+        font-weight: 600;
+        color: #ef4444;
+        margin: 0 0 6px;
+      }
+      .error-detail {
+        font-size: 12px;
+        line-height: 1.5;
+        color: #9aa4b2;
+        margin: 0 0 10px;
+        word-break: break-word;
+      }
+      .error-logs {
+        font-family: "JetBrains Mono", Consolas, monospace;
+        font-size: 11px;
+        color: #e6eaf0;
+        background-color: #161b24;
+        border: 1px solid #222a36;
+        border-radius: 4px;
+        padding: 8px 10px;
+        margin: 0 0 12px;
+        word-break: break-all;
+        user-select: text;
+      }
+      .retry-btn {
+        appearance: none;
+        background-color: #3b82f6;
+        color: #ffffff;
+        border: none;
+        border-radius: 5px;
+        padding: 7px 14px;
+        font-size: 12px;
+        font-weight: 500;
+        cursor: pointer;
+      }
+      .retry-btn:hover {
+        background-color: #2563eb;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <div class="mark" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 280 280" fill="none">
+          <g transform="translate(154 140) rotate(45)">
+            <rect x="-28" y="-28" width="56" height="56" fill="#1C67AA" />
+            <path d="M-116-72H-80V-48H-92V48H-80V72H-116Z M-40-72H28V-62L14-48H-40Z M-72 80H-48V92H48V-14L62-28H72V116H-72Z" fill="#FFFFFF" />
+            <path d="M-72-116H28V-80H4V-92H-48V48H40V72H-72Z M80-28H116V72H80V48H92V-4H80Z" fill="#56585A" />
+          </g>
+        </svg>
+      </div>
+      <h1 class="title">LureLens by CaspCore</h1>
+      <div id="status-row" class="status-row">
+        <span class="spinner" aria-hidden="true"></span>
+        <span id="status-text">Starting LureLens engine...</span>
+      </div>
+      <section id="error-box" class="error-box" aria-live="polite">
+        <h2 class="error-title">Engine failed to start</h2>
+        <p id="error-detail" class="error-detail"></p>
+        <div id="error-logs" class="error-logs"></div>
+        <button type="button" class="retry-btn" onclick="window.location.href='http://127.0.0.1:8742'">
+          Retry connection
+        </button>
+      </section>
+    </main>
+  </body>
+</html>

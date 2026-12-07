@@ -12,8 +12,8 @@ Pre-built standalone Windows packages (include the Python detection engine, Reac
 
 | Package | Description | Direct Download |
 | --- | --- | --- |
-| **Windows Installer (`.exe`)** | Standard NSIS setup wizard with Start Menu & Desktop shortcuts | [Download `LureLens-Setup-1.0.1.exe`](https://github.com/MuradxPulsar/lurelens/releases/latest/download/LureLens-Setup-1.0.1.exe) |
-| **Windows Portable (`.exe`)** | Single self-contained executable — run immediately without installing | [Download `LureLens-1.0.1-portable.exe`](https://github.com/MuradxPulsar/lurelens/releases/latest/download/LureLens-1.0.1-portable.exe) |
+| **Windows Installer (`.exe`)** | Standard NSIS setup wizard with Start Menu & Desktop shortcuts | [Download `LureLens-Setup-1.0.2.exe`](https://github.com/MuradxPulsar/lurelens/releases/latest/download/LureLens-Setup-1.0.2.exe) |
+| **Windows Portable (`.exe`)** | Single self-contained executable — run immediately without installing | [Download `LureLens-1.0.2-portable.exe`](https://github.com/MuradxPulsar/lurelens/releases/latest/download/LureLens-1.0.2-portable.exe) |
 | **All Releases** | Release notes and checksums | [View Latest Release](https://github.com/MuradxPulsar/lurelens/releases/latest) |
 
 ---
