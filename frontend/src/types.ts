@@ -198,16 +198,6 @@ export interface ScanRecord<T = BaseModuleResult> {
   result: T;
 }
 
-export interface SampleFixture {
-  id: string;
-  title: string;
-  subtitle: string;
-  filename: string;
-  module: ModuleName;
-  expected_verdict: Verdict;
-  available: boolean;
-}
-
 export interface AppSettings {
   language: "en" | "az" | "ru";
   mask_pii: boolean;
@@ -255,6 +245,49 @@ export interface CampaignResponse {
     nodes: Array<{ id: string; type: "indicator" | "case"; subtype: string; label: string; risk_score: number; verdict?: string }>;
     edges: Array<{ source: string; target: string; relation: string }>;
   };
+}
+
+export interface MailScanSummaryItem {
+  scan_id: string;
+  case_id: string;
+  subject: string;
+  from_addr: string;
+  verdict: Verdict;
+  risk_score: number;
+  created_at: string;
+  uid?: number;
+  filename?: string;
+}
+
+export interface ImapMonitorStatus {
+  running: boolean;
+  host: string;
+  port: number;
+  email_masked: string;
+  folder: string;
+  interval_sec: number;
+  total_scanned: number;
+  total_alerts: number;
+  last_checked: string | null;
+  last_error: string | null;
+  recent_items: MailScanSummaryItem[];
+}
+
+export interface FolderWatcherStatus {
+  running: boolean;
+  folder_path: string;
+  interval_sec: number;
+  total_scanned: number;
+  total_alerts: number;
+  last_checked: string | null;
+  last_error: string | null;
+  recent_items: MailScanSummaryItem[];
+}
+
+export interface MailMonitorStatusResponse {
+  presets: Record<string, { label: string; host: string; port: number }>;
+  imap: ImapMonitorStatus;
+  folder: FolderWatcherStatus;
 }
 
 export interface TechniqueLibraryItem {

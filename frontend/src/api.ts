@@ -4,8 +4,11 @@ import type {
   BaseModuleResult,
   CampaignResponse,
   EmailResult,
+  FolderWatcherStatus,
+  ImapMonitorStatus,
+  MailMonitorStatusResponse,
+  MailScanSummaryItem,
   MitreTechnique,
-  SampleFixture,
   ScanRecord,
   TechniqueLibraryItem,
 } from "./types";
@@ -199,13 +202,60 @@ export async function getTechniqueLibrary(): Promise<{ techniques: TechniqueLibr
   return handleJson(await fetch(`${API_BASE}/api/v1/intelligence/library`));
 }
 
-export async function listSamples(): Promise<{ samples: SampleFixture[] }> {
-  return handleJson(await fetch(`${API_BASE}/api/v1/samples`));
+export async function testImapConnection(payload: {
+  host: string;
+  port: number;
+  email: string;
+  password: string;
+  folder?: string;
+}): Promise<{ ok: boolean; host: string; port: number; folder: string; total_messages: number; unseen_messages: number }> {
+  return postJson("/api/v1/mail/imap/test", payload);
 }
 
-export async function runSample(sampleId: string): Promise<ScanRecord> {
-  const res = await fetch(`${API_BASE}/api/v1/samples/${encodeURIComponent(sampleId)}/run`, { method: "POST" });
-  return handleJson(res);
+export async function scanImapInbox(payload: {
+  host: string;
+  port: number;
+  email: string;
+  password: string;
+  folder?: string;
+  limit?: number;
+  unseen_only?: boolean;
+  department?: string;
+}): Promise<{ scanned_count: number; alert_count: number; max_uid: number; items: MailScanSummaryItem[] }> {
+  return postJson("/api/v1/mail/imap/scan", payload);
+}
+
+export async function startImapMonitor(payload: {
+  host: string;
+  port: number;
+  email: string;
+  password: string;
+  folder?: string;
+  interval_sec?: number;
+  initial_limit?: number;
+  department?: string;
+}): Promise<ImapMonitorStatus> {
+  return postJson("/api/v1/mail/imap/monitor/start", payload);
+}
+
+export async function stopImapMonitor(): Promise<ImapMonitorStatus> {
+  return postJson("/api/v1/mail/imap/monitor/stop", {});
+}
+
+export async function startFolderWatcher(payload: {
+  folder_path: string;
+  department?: string;
+  interval_sec?: number;
+}): Promise<FolderWatcherStatus> {
+  return postJson("/api/v1/mail/folder/start", payload);
+}
+
+export async function stopFolderWatcher(): Promise<FolderWatcherStatus> {
+  return postJson("/api/v1/mail/folder/stop", {});
+}
+
+export async function getMailMonitorStatus(): Promise<MailMonitorStatusResponse> {
+  return handleJson(await fetch(`${API_BASE}/api/v1/mail/status`));
 }
 
 export async function importCasesJson(payload: unknown): Promise<{ imported: number }> {

@@ -1,13 +1,10 @@
 import { useState } from "react";
 import { importCasesJson } from "../api";
-import type { AppSettings, SampleFixture } from "../types";
+import type { AppSettings } from "../types";
 
 interface SettingsViewProps {
   settings: AppSettings;
   onUpdateSettings: (patch: Partial<AppSettings>) => void;
-  samples: SampleFixture[];
-  runningSampleId: string | null;
-  onLoadSample: (sampleId: string) => void;
   onCasesImported: () => void;
   apiOnline: boolean;
 }
@@ -15,9 +12,6 @@ interface SettingsViewProps {
 export function SettingsView({
   settings,
   onUpdateSettings,
-  samples,
-  runningSampleId,
-  onLoadSample,
   onCasesImported,
   apiOnline,
 }: SettingsViewProps) {
@@ -158,36 +152,6 @@ export function SettingsView({
         </div>
       </section>
 
-      {/* Sample data */}
-      <section aria-label="Sample data">
-        <h2 className="text-[14px] font-medium text-inkPrimary">Sample data</h2>
-        <p className="mt-1 text-xs text-inkSecondary">
-          Load local test artifacts to inspect email headers, pretext highlights, and QR payloads.
-        </p>
-
-        <ul className="mt-3 divide-y divide-borderSubtle rounded-[6px] border border-borderSubtle bg-surface">
-          {samples.map((s) => (
-            <li
-              key={s.id}
-              className="flex flex-wrap items-center justify-between gap-4 px-4 py-3"
-            >
-              <div className="min-w-0">
-                <div className="text-[13px] font-medium text-inkPrimary">{s.title}</div>
-                <div className="mt-0.5 font-data text-xs text-inkMuted">samples/{s.filename}</div>
-              </div>
-              <button
-                type="button"
-                disabled={!s.available || runningSampleId === s.id}
-                onClick={() => onLoadSample(s.id)}
-                className="rounded-[6px] border border-borderSubtle bg-raised px-3 py-1.5 text-xs font-medium text-inkPrimary hover:border-accent disabled:cursor-not-allowed disabled:opacity-50"
-              >
-                {runningSampleId === s.id ? "Loading..." : "Load"}
-              </button>
-            </li>
-          ))}
-        </ul>
-      </section>
-
       {/* About */}
       <section aria-label="About">
         <h2 className="mb-3 text-[14px] font-medium text-inkPrimary">About</h2>
@@ -206,7 +170,7 @@ export function SettingsView({
               </tr>
               <tr>
                 <th className="px-4 py-2.5 font-medium text-inkSecondary">Version</th>
-                <td className="px-4 py-2.5 font-data text-xs text-inkPrimary">1.0.0</td>
+                <td className="px-4 py-2.5 font-data text-xs text-inkPrimary">1.1.0</td>
               </tr>
               <tr>
                 <th className="px-4 py-2.5 font-medium text-inkSecondary">Local endpoint</th>
@@ -217,7 +181,7 @@ export function SettingsView({
               <tr>
                 <th className="px-4 py-2.5 font-medium text-inkSecondary">Storage</th>
                 <td className="px-4 py-2.5 font-data text-xs text-inkSecondary">
-                  backend/lurelens.db
+                  %LOCALAPPDATA%\LureLens\lurelens.db
                 </td>
               </tr>
             </tbody>

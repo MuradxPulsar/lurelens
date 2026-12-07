@@ -234,3 +234,98 @@ def test_url_homograph_and_attachment_triage() -> None:
         zf.writestr("faktura.pdf.vbs", "MsgBox 1")
     zip_res = analyze_attachment("docs.zip", zip_buf.getvalue())
     assert "faktura.pdf.vbs" in zip_res["zip_inspection"]["dangerous_entries"]
+
+
+def test_local_folder_watcher_real_eml(tmp_path: Path) -> None:
+    watch_dir = tmp_path / "mail_drop"
+    watch_dir.mkdir()
+    eml_path = watch_dir / "suspicious_bank.eml"
+    eml_path.write_text(
+        "\r\n".join([
+            'From: "Kapital Bank Security" <alert@evil-kapital-verify.xyz>',
+            "Reply-To: attacker@mail-verify.xyz",
+            "Subject: Hesabiniz bloklanacaq - tecili tesdiq",
+            "Authentication-Results: spf=fail dkim=fail dmarc=fail",
+            "",
+            "24 saat erzinde SMS kod daxil etmeseniz kartiniz bloklanacaq: https://kapitalbank-az-verify.xyz/otp",
+        ]),
+        encoding="utf-8",
+    )
+
+    client = TestClient(app)
+    res = client.post(
+        "/api/v1/mail/folder/start",
+        json={"folder_path": str(watch_dir), "department": "Finance", "interval_sec": 5},
+    )
+    try:
+        assert res.status_code == 200
+        body = res.json()
+        assert body["running"] is True
+        assert body["total_scanned"] >= 1
+        assert body["total_alerts"] >= 1
+        assert body["recent_items"][0]["risk_score"] >= 50
+
+        st = client.get("/api/v1/mail/status")
+        assert st.status_code == 200
+        assert st.json()["folder"]["running"] is True
+    finally:
+        client.post("/api/v1/mail/folder/stop")
+
+
+def test_imap_inbox_scan_with_mocked_server(monkeypatch: pytest.MonkeyPatch) -> None:
+    import mail_monitor
+
+    sample_raw = (
+        b'From: "ABB Support" <support@abb-verify-portal.xyz>\r\n'
+        b"Reply-To: helpdesk@gmail.com\r\n"
+        b"Message-ID: <mock-msg-101@abb-verify-portal.xyz>\r\n"
+        b"Subject: Urgent Password Reset Required\r\n"
+        b"Authentication-Results: spf=fail dmarc=fail\r\n\r\n"
+        b"Verify your OTP immediately within 24 hours or account is suspended: https://abb-bank-az.xyz/login\r\n"
+    )
+
+    class FakeImapConn:
+        def login(self, _user: str, _pw: str) -> tuple[str, list[bytes]]:
+            return "OK", [b"Logged in"]
+
+        def select(self, _folder: str, readonly: bool = True) -> tuple[str, list[bytes]]:
+            assert readonly is True
+            return "OK", [b"1"]
+
+        def uid(self, cmd: str, *_args: object) -> tuple[str, list[object]]:
+            if cmd == "SEARCH":
+                return "OK", [b"101"]
+            if cmd == "FETCH":
+                return "OK", [(b"101 (BODY[] {256})", sample_raw)]
+            return "NO", []
+
+        def logout(self) -> tuple[str, list[bytes]]:
+            return "BYE", [b"Logout"]
+
+    monkeypatch.setattr(mail_monitor, "_connect_imap", lambda *a, **kw: FakeImapConn())
+
+    client = TestClient(app)
+    res = client.post(
+        "/api/v1/mail/imap/scan",
+        json={
+            "host": "imap.gmail.com",
+            "port": 993,
+            "email": "analyst@company.az",
+            "password": "app-password-only-in-memory",
+            "folder": "INBOX",
+            "limit": 5,
+            "unseen_only": False,
+            "department": "IT",
+        },
+    )
+    assert res.status_code == 200
+    data = res.json()
+    assert data["scanned_count"] == 1
+    assert data["alert_count"] == 1
+    item = data["items"][0]
+    assert item["risk_score"] >= 75
+    assert item["verdict"] == "CRITICAL"
+
+    saved = client.get(f"/api/v1/scans/{item['scan_id']}")
+    assert saved.status_code == 200
+    assert saved.json()["result"]["verdict"] == "CRITICAL"

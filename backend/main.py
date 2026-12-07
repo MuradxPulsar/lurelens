@@ -54,6 +54,13 @@ from digital_modules import (
     evaluate_deepfake_protocol,
 )
 from email_forensics import analyze_email
+from mail_monitor import (
+    IMAP_PRESETS,
+    folder_watcher,
+    imap_monitor,
+    scan_imap_inbox,
+    test_imap_connection,
+)
 from intelligence import (
     correlate_campaigns,
     export_iocs_bundle,
@@ -242,16 +249,44 @@ class TakedownRequest(BaseModel):
     case_id: str = Field(default="", max_length=64)
 
 
+class ImapConnectRequest(BaseModel):
+    host: str = Field(..., min_length=1, max_length=255)
+    port: int = Field(default=993, ge=1, le=65535)
+    email: str = Field(..., min_length=3, max_length=255)
+    password: str = Field(..., min_length=1, max_length=512)
+    folder: str = Field(default="INBOX", max_length=120)
+
+
+class ImapScanRequest(ImapConnectRequest):
+    limit: int = Field(default=10, ge=1, le=50)
+    unseen_only: bool = False
+    department: str = Field(default="General", max_length=64)
+
+
+class ImapMonitorStartRequest(ImapConnectRequest):
+    interval_sec: int = Field(default=30, ge=15, le=3600)
+    initial_limit: int = Field(default=5, ge=1, le=25)
+    department: str = Field(default="General", max_length=64)
+
+
+class FolderWatchRequest(BaseModel):
+    folder_path: str = Field(..., min_length=1, max_length=1024)
+    department: str = Field(default="General", max_length=64)
+    interval_sec: int = Field(default=5, ge=2, le=300)
+
+
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     init_db()
     yield
+    imap_monitor.stop()
+    folder_watcher.stop()
 
 
 app = FastAPI(
     title="LureLens by CaspCore API",
     description="Local-First Social Engineering Detection, Prevention & Defense Platform",
-    version="1.0.0",
+    version="1.1.0",
     lifespan=lifespan,
 )
 
@@ -293,8 +328,87 @@ def health_check() -> dict[str, Any]:
     return {
         "status": "ok",
         "service": "LureLens by CaspCore",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "frontend_built": (FRONTEND_DIST / "index.html").exists(),
+    }
+
+
+@app.post("/api/v1/mail/imap/test", dependencies=[Depends(verify_optional_token)])
+def api_imap_test(payload: ImapConnectRequest) -> dict[str, Any]:
+    try:
+        return test_imap_connection(
+            host=payload.host,
+            port=payload.port,
+            email_addr=payload.email,
+            password=payload.password,
+            folder=payload.folder,
+        )
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail=f"IMAP connection failed: {exc}") from exc
+
+
+@app.post("/api/v1/mail/imap/scan", dependencies=[Depends(verify_optional_token)])
+def api_imap_scan(payload: ImapScanRequest) -> dict[str, Any]:
+    try:
+        return scan_imap_inbox(
+            host=payload.host,
+            port=payload.port,
+            email_addr=payload.email,
+            password=payload.password,
+            folder=payload.folder,
+            limit=payload.limit,
+            unseen_only=payload.unseen_only,
+            department=payload.department,
+        )
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail=f"IMAP scan failed: {exc}") from exc
+
+
+@app.post("/api/v1/mail/imap/monitor/start", dependencies=[Depends(verify_optional_token)])
+def api_imap_monitor_start(payload: ImapMonitorStartRequest) -> dict[str, Any]:
+    try:
+        return imap_monitor.start(
+            host=payload.host,
+            port=payload.port,
+            email_addr=payload.email,
+            password=payload.password,
+            folder=payload.folder,
+            interval_sec=payload.interval_sec,
+            department=payload.department,
+            initial_limit=payload.initial_limit,
+        )
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail=f"Live monitor failed: {exc}") from exc
+
+
+@app.post("/api/v1/mail/imap/monitor/stop", dependencies=[Depends(verify_optional_token)])
+def api_imap_monitor_stop() -> dict[str, Any]:
+    return imap_monitor.stop()
+
+
+@app.post("/api/v1/mail/folder/start", dependencies=[Depends(verify_optional_token)])
+def api_folder_watch_start(payload: FolderWatchRequest) -> dict[str, Any]:
+    try:
+        return folder_watcher.start(
+            folder_path=payload.folder_path,
+            department=payload.department,
+            interval_sec=payload.interval_sec,
+        )
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail=f"Folder watcher failed: {exc}") from exc
+
+
+@app.post("/api/v1/mail/folder/stop", dependencies=[Depends(verify_optional_token)])
+def api_folder_watch_stop() -> dict[str, Any]:
+    return folder_watcher.stop()
+
+
+@app.get("/api/v1/mail/status", dependencies=[Depends(verify_optional_token)])
+def api_mail_status() -> dict[str, Any]:
+    return {
+        "presets": IMAP_PRESETS,
+        "imap": imap_monitor.status(),
+        "folder": folder_watcher.status(),
     }
 
 

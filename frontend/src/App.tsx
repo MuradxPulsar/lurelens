@@ -6,9 +6,7 @@ import {
   getMitreCatalog,
   getScanById,
   getSettings,
-  listSamples,
   listScans,
-  runSample,
   updateSettings,
 } from "./api";
 import { CaspCoreSplash } from "./components/CaspCoreSplash";
@@ -20,7 +18,6 @@ import type {
   BaseModuleResult,
   EmailResult,
   MitreTechnique,
-  SampleFixture,
   ScanRecord,
 } from "./types";
 import { EmailInspectorView } from "./views/EmailInspectorView";
@@ -67,11 +64,9 @@ export function App() {
 
   const [settings, setSettings] = useState<AppSettings>(DEFAULT_SETTINGS);
   const [analytics, setAnalytics] = useState<AnalyticsOverview | null>(null);
-  const [samples, setSamples] = useState<SampleFixture[]>([]);
   const [mitreCatalog, setMitreCatalog] = useState<MitreTechnique[]>([]);
   const [scans, setScans] = useState<Array<Omit<ScanRecord, "result">>>([]);
   const [moduleFilter, setModuleFilter] = useState("all");
-  const [runningSampleId, setRunningSampleId] = useState<string | null>(null);
 
   const [activeEmailRecord, setActiveEmailRecord] = useState<ScanRecord<EmailResult> | null>(null);
   const [activeMsgRecord, setActiveMsgRecord] = useState<ScanRecord<BaseModuleResult> | null>(null);
@@ -87,15 +82,13 @@ export function App() {
       try {
         await getHealth();
         setApiOnline(true);
-        const [ov, samp, mitre, scanList, cfg] = await Promise.all([
+        const [ov, mitre, scanList, cfg] = await Promise.all([
           getAnalyticsOverview(),
-          listSamples(),
           getMitreCatalog(),
           listScans(filter),
           getSettings(),
         ]);
         setAnalytics(ov);
-        setSamples(samp.samples);
         setMitreCatalog(mitre.techniques);
         setScans(scanList.items);
         setSettings(cfg);
@@ -133,17 +126,6 @@ export function App() {
     } else {
       setActivePhysRecord(rec);
       setActiveTab("physical");
-    }
-  };
-
-  const handleLoadSample = async (sampleId: string) => {
-    setRunningSampleId(sampleId);
-    try {
-      const rec = await runSample(sampleId);
-      routeRecordToView(rec);
-      await refreshTelemetry();
-    } finally {
-      setRunningSampleId(null);
     }
   };
 
@@ -202,6 +184,7 @@ export function App() {
                   setActiveEmailRecord(rec);
                   void refreshTelemetry();
                 }}
+                onCasesRefresh={() => void refreshTelemetry()}
               />
             )}
 
@@ -267,9 +250,6 @@ export function App() {
               <SettingsView
                 settings={settings}
                 onUpdateSettings={(patch) => void handleUpdateSettings(patch)}
-                samples={samples}
-                runningSampleId={runningSampleId}
-                onLoadSample={(id) => void handleLoadSample(id)}
                 onCasesImported={() => void refreshTelemetry()}
                 apiOnline={apiOnline}
               />

@@ -12,8 +12,8 @@ Pre-built standalone Windows packages (include the Python detection engine, Reac
 
 | Package | Description | Direct Download |
 | --- | --- | --- |
-| **Windows Installer (`.exe`)** | Standard NSIS setup wizard with Start Menu & Desktop shortcuts | [Download `LureLens-Setup-1.0.2.exe`](https://github.com/MuradxPulsar/lurelens/releases/latest/download/LureLens-Setup-1.0.2.exe) |
-| **Windows Portable (`.exe`)** | Single self-contained executable — run immediately without installing | [Download `LureLens-1.0.2-portable.exe`](https://github.com/MuradxPulsar/lurelens/releases/latest/download/LureLens-1.0.2-portable.exe) |
+| **Windows Installer (`.exe`)** | Standard NSIS setup wizard with Start Menu & Desktop shortcuts | [Download `LureLens-Setup-1.1.0.exe`](https://github.com/MuradxPulsar/lurelens/releases/latest/download/LureLens-Setup-1.1.0.exe) |
+| **Windows Portable (`.exe`)** | Single self-contained executable — run immediately without installing | [Download `LureLens-1.1.0-portable.exe`](https://github.com/MuradxPulsar/lurelens/releases/latest/download/LureLens-1.1.0-portable.exe) |
 | **All Releases** | Release notes and checksums | [View Latest Release](https://github.com/MuradxPulsar/lurelens/releases/latest) |
 
 ---
@@ -32,7 +32,7 @@ Every analysis module returns a standardized 5-layer forensic output:
 ## Module Inventory (17 Modules)
 
 ### A. Digital Attack Modules
-1. **Email Forensics:** `.eml` / raw RFC-5322 parsing, `SPF`/`DKIM`/`DMARC` alignment, `Received` hop chain, Display-Name spoofing, lookalike domains, clone-phishing thread-hijack checks, URL & attachment triage.
+1. **Email Forensics & Live Mail Defense:** Manual `.eml`/RFC-5322 parsing, `SPF`/`DKIM`/`DMARC` alignment, `Received` hop chain, Display-Name spoofing, lookalike domains, clone-phishing checks, URL & attachment triage, plus **Live IMAP Inbox Monitoring** (Gmail/Outlook/Yandex/Mail.ru read-only `BODY.PEEK[]` polling) and **Local `.eml` Folder Watcher**.
 2. **Messages & Smishing (SMS, WhatsApp, Telegram, DM):** Fake courier/customs/tax/job/investment/romance templates, short-links, and 4-stage *"Pig-Butchering"* classifier.
 3. **Vishing & Callback Phishing (TOAD):** Call transcript/notes analysis + live *"red flags during the call"* checklist.
 4. **Payload & QR (Quishing):** Local `jsQR` decoding + zero-execution URL deconstruction.
@@ -62,13 +62,13 @@ Every analysis module returns a standardized 5-layer forensic output:
 
 ## Screenshots
 
-| Overview & Metrics | 5-Layer Email Analysis |
+| Overview & Metrics | Live IMAP Inbox Monitor |
 | --- | --- |
-| ![Overview](docs/screenshots/overview.png) | ![Email 5-Layer](docs/screenshots/email_5layer.png) |
+| ![Overview](docs/screenshots/overview.png) | ![Live IMAP Monitor](docs/screenshots/live_imap_monitor.png) |
 
-| Campaign Graph | Training Simulator |
+| 5-Layer Email Analysis | Campaign Graph |
 | --- | --- |
-| ![Campaigns](docs/screenshots/campaign_graph.png) | ![Training](docs/screenshots/training_quiz.png) |
+| ![Email 5-Layer](docs/screenshots/email_5layer.png) | ![Campaigns](docs/screenshots/campaign_graph.png) |
 
 ---
 
@@ -102,7 +102,7 @@ LureLens/
 ## Installation & Build
 
 ### Option 1: Windows Installer / Portable
-Download `LureLens-Setup-1.0.0.exe` or `LureLens-1.0.0-portable.exe` from Releases. The desktop app automatically starts and stops the bundled local engine.
+Download `LureLens-Setup-1.1.0.exe` or `LureLens-1.1.0-portable.exe` from Releases. The desktop app automatically starts and stops the bundled local engine.
 
 ### Option 2: Run from Source (Windows)
 ```powershell
