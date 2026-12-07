@@ -6,6 +6,18 @@ LureLens is the pre-click, human-layer & communication threat defense counterpar
 
 ---
 
+## Download for Windows (`.exe`)
+
+Pre-built standalone Windows packages (include the Python detection engine, React UI, and offline watchlist — no Python or Node.js installation required):
+
+| Package | Description | Direct Download |
+| --- | --- | --- |
+| **Windows Installer (`.exe`)** | Standard NSIS setup wizard with Start Menu & Desktop shortcuts | [Download `LureLens-Setup-1.0.0.exe`](https://github.com/MuradxPulsar/lurelens/releases/latest/download/LureLens-Setup-1.0.0.exe) |
+| **Windows Portable (`.exe`)** | Single self-contained executable — run immediately without installing | [Download `LureLens-1.0.0-portable.exe`](https://github.com/MuradxPulsar/lurelens/releases/latest/download/LureLens-1.0.0-portable.exe) |
+| **All Releases** | Release notes and checksums | [View Latest Release](https://github.com/MuradxPulsar/lurelens/releases/latest) |
+
+---
+
 ## Key Capabilities & Unified 5-Layer Output
 
 Every analysis module returns a standardized 5-layer forensic output:
