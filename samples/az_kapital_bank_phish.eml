@@ -1,0 +1,36 @@
+Return-Path: <bounce-9941@mail-relay-884.xyz>
+Delivered-To: analyst@caspcore.az
+Received: from relay-eu.hoster-node.xyz (relay-eu.hoster-node.xyz [185.220.101.44])
+	by mx.caspcore.az (Postfix) with ESMTPS id 8F3A1209C1
+	for <analyst@caspcore.az>; Mon, 07 Dec 2026 14:18:42 +0400 (+04)
+Received: from auth-node-09.local ([91.199.212.58])
+	by relay-eu.hoster-node.xyz (Postfix) with ESMTP id 4A9100B2
+	Mon, 07 Dec 2026 10:18:39 +0000 (UTC)
+Authentication-Results: mx.caspcore.az;
+	spf=fail (mx.caspcore.az: domain of alert@kapitalbank-verify-az.xyz does not designate 185.220.101.44 as permitted sender) smtp.mailfrom=bounce-9941@mail-relay-884.xyz;
+	dkim=fail reason="signature verification failed" header.d=mail-relay-884.xyz;
+	dmarc=fail (p=REJECT dis=NONE) header.from=kapitalbank-verify-az.xyz
+From: "Kapital Bank Security" <alert@kapitalbank-verify-az.xyz>
+Reply-To: "Birbank Verification Desk" <collect-otp@proton-support-mail.xyz>
+To: <analyst@caspcore.az>
+Subject: =?UTF-8?B?VMmZY2lsaTogS2FwaXRhbCBCYW5rIGhlc2FibMSxbMSxeiAyNCBzYWF0IMmZcnppbmTJmSBibG9rbGFuYWNhcQ==?=
+Message-ID: <99412839.20261207101839@kapitalbank-verify-az.xyz>
+Date: Mon, 7 Dec 2026 14:18:39 +0400
+X-Originating-IP: [91.199.212.58]
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Hörmətli müştəri,
+
+Kapital Bank Təhlükəsizlik Xidməti tərəfindən hesabınızda şübhəli giriş və icazəsiz əməliyyat cəhdi qeydə alınmışdır.
+
+Son xəbərdarlıq: Təcili olaraq 24 saat ərzində hesabınızı təsdiqləməsəniz, Birbank kartınız və hesabınız bloklanacaq və hüquqi məsuliyyət tədbirləri görüləcəkdir.
+
+Dərhal aşağıdakı rəsmi keçid vasitəsilə şifrənizi yeniləyin, SMS kod və kart CVV məlumatlarınızı daxil edərək təsdiq edin:
+
+https://kapitalbank.az.birbank-verify.xyz/auth/login?token=YW5hbHlzdEBjYXNwY29yZS5heg==
+
+Bu bildiriş barədə heç kimə deməyin və yalnız müştəri xidməti keçidindən istifadə edin.
+
+Kapital Bank Müştəri Xidməti

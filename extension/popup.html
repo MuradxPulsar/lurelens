@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>LureLens by CaspCore</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="hdr">
+      <div class="brand">
+        <img src="icons/icon48.png" alt="CaspCore" width="22" height="22" />
+        <div>
+          <div class="title">LureLens <span class="tag">PRE-CLICK</span></div>
+          <div class="sub">by CaspCore</div>
+        </div>
+      </div>
+      <span id="api-pill" class="pill offline">CHECKING</span>
+    </header>
+
+    <section class="panel">
+      <div class="lbl">CURRENT TAB VERDICT</div>
+      <div id="tab-url" class="mono-url">-</div>
+      <div class="score-row">
+        <span id="tab-verdict" class="verdict CLEAN">CLEAN</span>
+        <span id="tab-score" class="score">0/100</span>
+      </div>
+      <div id="tab-findings" class="findings"></div>
+    </section>
+
+    <section class="panel">
+      <div class="lbl">MANUAL PRE-CLICK URL CHECK</div>
+      <div class="input-row">
+        <input id="manual-url" type="text" placeholder="https://example.xyz/login" />
+        <button id="check-btn" type="button">Scan</button>
+      </div>
+      <div id="manual-result" class="manual-result hidden"></div>
+    </section>
+
+    <footer class="ftr">
+      <button id="save-case-btn" type="button" class="btn-secondary">Log Current Tab as Case</button>
+      <button id="open-workbench-btn" type="button" class="btn-primary">Open Workbench</button>
+    </footer>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

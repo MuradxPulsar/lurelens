@@ -1,0 +1,30 @@
+Return-Path: <noreply@github.com>
+Delivered-To: engineer@caspcore.az
+Received: from out-23.smtp.github.com (out-23.smtp.github.com [192.30.252.206])
+	by mx.caspcore.az (Postfix) with ESMTPS id 12C4A9910
+	for <engineer@caspcore.az>; Mon, 07 Dec 2026 16:10:05 +0400 (+04)
+Authentication-Results: mx.caspcore.az;
+	spf=pass (github.com: domain designates 192.30.252.206 as permitted sender) smtp.mailfrom=noreply@github.com;
+	dkim=pass header.d=github.com header.s=pf2023;
+	dmarc=pass (p=REJECT) header.from=github.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=github.com; s=pf2023; bh=abc123; b=xyz789
+From: "GitHub" <notifications@github.com>
+Reply-To: "GitHub" <notifications@github.com>
+To: <engineer@caspcore.az>
+Subject: [caspcore/tracegraph] Pull Request #142 merged into main
+Message-ID: <pr-142-merge@github.com>
+Date: Mon, 7 Dec 2026 16:10:04 +0400
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Hello engineer,
+
+Pull request #142 ("Add deterministic NTFS USN parser unit tests") has been reviewed and merged into the main branch by @murad.
+
+Build checks completed with 42 passed tests and zero regressions.
+
+View the commit diff and release notes on GitHub:
+https://github.com/github/docs
+
+You are receiving this email because you are subscribed to repository notifications.

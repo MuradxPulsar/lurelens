@@ -1,0 +1,34 @@
+Return-Path: <mailer-daemon@outbound-77.mail-ops.xyz>
+Delivered-To: finance@caspcore.az
+Received: from outbound-77.mail-ops.xyz (outbound-77.mail-ops.xyz [45.142.212.91])
+	by mx.caspcore.az (Postfix) with ESMTPS id 77B092C411
+	for <finance@caspcore.az>; Mon, 07 Dec 2026 15:02:11 +0400 (+04)
+Received: from DESKTOP-EXEC99 ([194.26.135.14])
+	by outbound-77.mail-ops.xyz (Exim 4.96) with ESMTPA id 1rK922-0001
+	Mon, 07 Dec 2026 11:02:06 +0000 (UTC)
+Authentication-Results: mx.caspcore.az;
+	spf=softfail smtp.mailfrom=outbound-77.mail-ops.xyz;
+	dkim=none;
+	dmarc=fail (p=NONE) header.from=micros0ft-partner.com
+From: "Chief Executive Officer" <ceo.office@micros0ft-partner.com>
+Reply-To: "Executive Private Desk" <exec.wire.settlement@protonmail.com>
+To: <finance@caspcore.az>
+Subject: Immediate Action Required: Confidential Acquisition Wire Transfer
+Message-ID: <5510923.20261207110206@micros0ft-partner.com>
+Date: Mon, 7 Dec 2026 15:02:06 +0400
+X-Originating-IP: [194.26.135.14]
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Hi,
+
+I am in a meeting and can't talk right now, but immediate action required within 2 hours on an urgent wire transfer for our confidential acquisition vendor payment.
+
+Please process the urgent invoice settlement today and confirm the updated IBAN change before close of business to avoid a regulatory fine or audit penalty.
+
+Keep this strictly confidential and do not tell anyone in the office until the filing closes. Reply only on WhatsApp at +44 7700 900412 or confirm via the portal:
+https://micros0ft-partner.com/oauth/verify?session=Y2VvLXdpcmUtMjAyNg==
+
+Regards,
+Chief Executive Officer
