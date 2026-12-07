@@ -1,0 +1,138 @@
+{
+  "overall": {
+    "total": 120,
+    "threshold": 50,
+    "tp": 59,
+    "fp": 0,
+    "tn": 60,
+    "fn": 1,
+    "accuracy": 0.9917,
+    "precision": 1.0,
+    "recall": 0.9833,
+    "f1": 0.9916
+  },
+  "by_language": {
+    "AZ": {
+      "total": 40,
+      "threshold": 50,
+      "tp": 20,
+      "fp": 0,
+      "tn": 20,
+      "fn": 0,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "RU": {
+      "total": 40,
+      "threshold": 50,
+      "tp": 20,
+      "fp": 0,
+      "tn": 20,
+      "fn": 0,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "EN": {
+      "total": 40,
+      "threshold": 50,
+      "tp": 19,
+      "fp": 0,
+      "tn": 20,
+      "fn": 1,
+      "accuracy": 0.975,
+      "precision": 1.0,
+      "recall": 0.95,
+      "f1": 0.9744
+    }
+  },
+  "by_channel": {
+    "bec": {
+      "total": 8,
+      "threshold": 50,
+      "tp": 5,
+      "fp": 0,
+      "tn": 3,
+      "fn": 0,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "email": {
+      "total": 13,
+      "threshold": 50,
+      "tp": 8,
+      "fp": 0,
+      "tn": 5,
+      "fn": 0,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "messages": {
+      "total": 84,
+      "threshold": 50,
+      "tp": 34,
+      "fp": 0,
+      "tn": 49,
+      "fn": 1,
+      "accuracy": 0.9881,
+      "precision": 1.0,
+      "recall": 0.9714,
+      "f1": 0.9855
+    },
+    "scareware": {
+      "total": 3,
+      "threshold": 50,
+      "tp": 3,
+      "fp": 0,
+      "tn": 0,
+      "fn": 0,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "sextortion": {
+      "total": 3,
+      "threshold": 50,
+      "tp": 3,
+      "fp": 0,
+      "tn": 0,
+      "fn": 0,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "vishing": {
+      "total": 9,
+      "threshold": 50,
+      "tp": 6,
+      "fp": 0,
+      "tn": 3,
+      "fn": 0,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  },
+  "false_positives": [],
+  "false_negatives": [
+    {
+      "id": "EVAL-052",
+      "label": 1,
+      "lang": "EN",
+      "channel": "messages",
+      "risk_score": 35,
+      "verdict": "SUSPICIOUS",
+      "pred": 0
+    }
+  ]
+}

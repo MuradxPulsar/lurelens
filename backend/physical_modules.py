@@ -282,20 +282,34 @@ def evaluate_insider_quid_pro_quo(request_text: str, offered_benefit: str = "") 
     findings = list(pretext["findings"])
     score = pretext["risk_score"]
 
-    qpq_re = re.compile(
-        r"\b(?:bonus|cash|gift\s*card|crypto|share\s+the\s+database|export\s+customer|bypass\s+approval|"
-        r"loan\s+me\s+your\s+badge|share\s+credentials|взятка|откат|слить\s+базу|mükafat|bazanı\s+göndər)\b",
+    qpq_req_re = re.compile(
+        r"\b(?:share\s+the\s+database|export\s+customer|bypass\s+approval|"
+        r"loan\s+me\s+your\s+badge|share\s+credentials|send\s+via\s+(?:telegram|whatsapp)|слить\s+базу|bazanı\s+göndər)\b",
         re.IGNORECASE | re.UNICODE,
     )
-    if qpq_re.search(combined) or offered_benefit.strip():
-        pts = 38 if qpq_re.search(combined) else 24
+    qpq_benefit_re = re.compile(
+        r"\b(?:bonus|cash|gift\s*card|crypto|взятка|откат|mükafat)\b",
+        re.IGNORECASE | re.UNICODE,
+    )
+    if qpq_req_re.search(combined):
+        score += 36
+        findings.append({
+            "code": "INSIDER_POLICY_BYPASS",
+            "category": "INSIDER_MANIPULATION",
+            "severity": "HIGH",
+            "title": "Unauthorized Data Export or Policy-Bypass Request",
+            "detail": "Request asks an insider to export sensitive records, share access, or bypass approval.",
+            "score_contribution": 36,
+        })
+    if qpq_benefit_re.search(combined) or offered_benefit.strip():
+        pts = 30 if qpq_benefit_re.search(combined) else 22
         score += pts
         findings.append({
             "code": "INSIDER_QUID_PRO_QUO",
             "category": "INSIDER_MANIPULATION",
-            "severity": "CRITICAL" if pts >= 35 else "HIGH",
-            "title": "Quid Pro Quo / Policy-Bypass Inducement",
-            "detail": "Offer of personal benefit or favor in exchange for bypassing security controls or exporting data.",
+            "severity": "HIGH",
+            "title": "Quid Pro Quo Personal Inducement",
+            "detail": "Offer of personal benefit or favor in exchange for insider cooperation.",
             "score_contribution": pts,
         })
 

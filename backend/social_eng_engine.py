@@ -73,7 +73,7 @@ TACTIC_PATTERNS: dict[str, list[TacticPattern]] = {
         # EN
         TacticPattern(r"\bimmediate\s+action\s+required\b", 18, "Classic phishing urgency phrase ('immediate action required').", "EN", ("urgency",)),
         TacticPattern(r"\bwithin\s+(?:24|12|48|2|1)\s+hours?\b", 16, "Tight compliance deadline.", "EN", ("urgency", "scarcity")),
-        TacticPattern(r"\b(?:urgent|urgently|right\s+away|asap|before\s+(?:close\s+of\s+business|eod|today))\b", 14, "Time-compression urgency cue.", "EN", ("urgency",)),
+        TacticPattern(r"\b(?:urgent|urgently|immediately|right\s+away|asap|before\s+(?:close\s+of\s+business|eod|today|slot\s+expires?))\b", 15, "Time-compression urgency cue.", "EN", ("urgency",)),
         TacticPattern(r"\b(?:final\s+(?:warning|notice|reminder)|expires?\s+(?:shortly|today|soon)|limited\s+(?:time|slots?|spots?))\b", 17, "Expiration or scarcity trigger.", "EN", ("urgency", "scarcity")),
     ],
     "authority_impersonation": [
@@ -118,15 +118,15 @@ TACTIC_PATTERNS: dict[str, list[TacticPattern]] = {
     ],
     "fear_coercion": [
         # AZ
-        TacticPattern(r"\b(?:bloklanacaq|m[əe]hdudla[şs]d[ıi]r[ıi]lacaq|dondurulacaq|l[əe][ğg]v\s*(?:edil[əe]c[əe]k|olunacaq))\b", 20, "Coercive account freeze/suspension threat in AZ.", "AZ", ("fear",)),
+        TacticPattern(r"\b(?:bloklanacaq|bloklanmas[ıi]|bloklanman[ıi]n|m[əe]hdudla[şs]d[ıi]r[ıi]lacaq|dondurulacaq|l[əe][ğg]v\s*(?:edil[əe]c[əe]k|olunacaq))\b", 20, "Coercive account freeze/suspension threat in AZ.", "AZ", ("fear",)),
         TacticPattern(r"\b(?:[şs][üu]bh[əe]li\s*(?:giri[şs]|[əe]m[əe]liyyat|aktivlik)|icaz[əe]siz\s*(?:giri[şs]|daxil\s*olma))\b", 18, "Fear trigger claiming suspicious login or unauthorized transaction.", "AZ", ("fear",)),
         TacticPattern(r"\b(?:c[əe]rim[əe]|m[əe]hk[əe]m[əe]|h[üu]quqi\s*m[əe]suliyy[əe]t|cinay[əe]t\s*i[şs]i)\b", 20, "Legal penalty or prosecution coercion in AZ.", "AZ", ("fear",)),
         # RU
         TacticPattern(r"\b(?:заблокирован[ао]?|приостановлен[ао]?|заморожен[ао]?|подозрительный\s+вход|несанкционированный\s+доступ)\b", 20, "Account freeze or suspicious access fear trigger in Russian.", "RU", ("fear",)),
         TacticPattern(r"\b(?:штраф|уголовн(?:ая|ой)\s+ответственност|судебный\s+иск|утечка\s+данных|компрометация)\b", 19, "Legal penalty or breach coercion in Russian.", "RU", ("fear",)),
         # EN
-        TacticPattern(r"\b(?:account\s+(?:will\s+be\s+)?(?:suspended|locked|terminated|deactivated|frozen)|permanently\s+closed)\b", 20, "Coercive account suspension threat.", "EN", ("fear",)),
-        TacticPattern(r"\b(?:unauthorized\s+(?:access|login|sign-in|transaction)|suspicious\s+activity\s+detected|security\s+breach|compromised\s+device)\b", 18, "Panic-inducing unauthorized activity claim.", "EN", ("fear",)),
+        TacticPattern(r"\b(?:account\s+(?:will\s+be\s+)?(?:suspended|locked|terminated|deactivated|frozen)|account\s+deactivation|permanently\s+closed)\b", 20, "Coercive account suspension threat.", "EN", ("fear",)),
+        TacticPattern(r"\b(?:unauthorized\s+(?:access|login|sign-in|transaction)|suspicious\s+(?:activity|sign-in|login)(?:\s+detected)?|security\s+breach|compromised\s+device)\b", 18, "Panic-inducing unauthorized activity claim.", "EN", ("fear",)),
         TacticPattern(r"\b(?:legal\s+action|audit\s+penalty|regulatory\s+fine|compliance\s+violation)\b", 18, "Regulatory or legal coercion threat.", "EN", ("fear",)),
     ],
     "financial_lure": [
@@ -136,7 +136,7 @@ TACTIC_PATTERNS: dict[str, list[TacticPattern]] = {
         TacticPattern(r"\b(?:h[əe]r\s*k[əe]s\s*qazanc|minl[əe]rl[əe]\s*istifad[əe][çc]i|garantili\s*g[əe]lir|kripto\s*investisiya)\b", 17, "Social proof / guaranteed investment lure in AZ.", "AZ", ("social_proof", "reward")),
         # RU
         TacticPattern(r"\b(?:денежный\s+перевод|компенсация|возврат\s+налога|выигрыш|подарок|бесплатн(?:о|ый\s+бонус)|оплата\s+пошлины)\b", 18, "Financial reward, refund, or customs fee lure in Russian.", "RU", ("reward", "reciprocity")),
-        TacticPattern(r"\b(?:срочный\s+сч[её]т|смена\s+реквизитов|новый\s+iban|оплатите\s+инвойс|гарантированный\s+доход)\b", 19, "BEC payment redirection or guaranteed profit lure in Russian.", "RU", ("reward", "social_proof")),
+        TacticPattern(r"\b(?:срочный\s+сч[её]т|смена\s+реквизитов|новый\s+iban|оплатите\s+инвойс|гарантированный\s+доход|высокий\s+доход|торговая\s+платформа)\b", 19, "BEC payment redirection or guaranteed profit lure in Russian.", "RU", ("reward", "social_proof")),
         # EN
         TacticPattern(r"\b(?:wire\s+transfer|urgent\s+(?:payment|invoice|remittance)|bank\s+details\s+updated|iban\s+change|vendor\s+payment)\b", 20, "BEC wire transfer or IBAN change lure.", "EN", ("reward", "urgency")),
         TacticPattern(r"\b(?:tax\s+refund|unclaimed\s+(?:funds|reward|prize)|cashback\s+bonus|compensation\s+claim|guaranteed\s+returns?)\b", 18, "Financial payout, refund, or investment bait.", "EN", ("reward", "curiosity")),
@@ -144,14 +144,14 @@ TACTIC_PATTERNS: dict[str, list[TacticPattern]] = {
     ],
     "credential_harvesting": [
         # AZ
-        TacticPattern(r"\b(?:sms\s*(?:kod|kodu|t[əe]sdiq)|otp\s*kod|bird[əe]f[əe]lik\s*(?:kod|[şs]ifr[əe])|t[əe]sdiq\s*kodu)\b", 22, "Solicits SMS/OTP verification code in AZ.", "AZ", ("urgency", "fear")),
+        TacticPattern(r"\b(?:sms\s*(?:kod\w*|t[əe]sdiq)|otp\s*kod\w*|bird[əe]f[əe]lik\s*(?:sms\s*)?(?:kod\w*|[şs]ifr[əe]\w*)|t[əe]sdiq\s*kod\w*)\b", 22, "Solicits SMS/OTP verification code in AZ.", "AZ", ("urgency", "fear")),
         TacticPattern(r"\b(?:cvv|cvc|kart\s*(?:m[əe]lumatlar[ıi]|n[öo]mr[əe]si|pin|kodu)|pin\s*kod|fin\s*kod)\b", 22, "Solicits card CVV/PIN or FIN code in AZ.", "AZ", ("fear",)),
         TacticPattern(r"\b(?:[şs]ifr[əe]ni(?:zi)?\s*(?:yenil[əe]yin|daxil\s*edin|t[əe]sdiql[əe]yin)|hesab[ıi]n[ıi]z[ıi]\s*t[əe]sdiql[əe]yin|asan\s*imza\s*t[əe]sdiqi)\b", 20, "Prompts password entry or ASAN Imza confirmation.", "AZ", ("authority", "urgency")),
         # RU
         TacticPattern(r"\b(?:код\s+из\s+смс|одноразовый\s+пароль|смс-код|подтвердите\s+(?:аккаунт|личность|вход)|введите\s+(?:пароль|cvv|пин))\b", 22, "Solicits SMS OTP, CVV, or credentials in Russian.", "RU", ("urgency", "authority")),
         # EN
         TacticPattern(r"\b(?:verify\s+your\s+(?:account|identity|password|credentials)|reset\s+your\s+password|confirm\s+your\s+(?:login|mfa|otp))\b", 20, "Direct credential harvesting call-to-action.", "EN", ("authority", "urgency")),
-        TacticPattern(r"\b(?:one-time\s+(?:passcode|password|code)|otp\s+code|cvv|card\s+number|pin\s+code|enter\s+your\s+credentials)\b", 22, "Explicitly requests OTP, CVV, PIN, or credentials.", "EN", ("urgency", "fear")),
+        TacticPattern(r"\b(?:one-time\s+(?:passcode|password|code)|(?:otp|mfa)\s+code|cvv|card\s+number|pin\s+code|enter\s+your\s+credentials)\b", 22, "Explicitly requests OTP, MFA, CVV, PIN, or credentials.", "EN", ("urgency", "fear")),
         TacticPattern(r"\b(?:see\s+who\s+viewed|leaked\s+photo|private\s+document\s+shared\s+with\s+you)\b", 15, "Curiosity-driven click/credential lure.", "EN", ("curiosity",)),
     ],
     "channel_secrecy": [
@@ -160,7 +160,7 @@ TACTIC_PATTERNS: dict[str, list[TacticPattern]] = {
         TacticPattern(r"\b(?:yaln[ıi]z\s*(?:whatsapp|telegram|bu\s*n[öo]mr[əe])(?:\s*[üu]z[əe]rind[əe]n|\s*il[əe])?\s*(?:yaz[ıi]n|cavab\s*verin|[əe]laq[əe]\s*saxlay[ıi]n))\b", 22, "Forces off-channel WhatsApp/Telegram contact.", "AZ", ("commitment",)),
         TacticPattern(r"\b(?:d[üu]z[üu]n[üu]\s*des[əe]m|s[əe]n[əe]\s*g[üu]v[əe]nir[əe]m|arada\s*qals[ıi]n|[əe]vv[əe]lki\s*raz[ıi]la[şs]mam[ıi]za\s*g[öo]r[əe])\b", 16, "Liking / commitment rapport trigger in AZ.", "AZ", ("liking", "commitment")),
         # RU
-        TacticPattern(r"\b(?:никому\s+не\s+говорите|держите\s+в\s+секрете|строго\s+конфиденциально|ответьте\s+только\s+в\s+(?:whatsapp|telegram))\b", 22, "Secrecy or off-channel switching in Russian.", "RU", ("commitment", "liking")),
+        TacticPattern(r"\b(?:никому\s+не\s+говорите|держите\s+в\s+секрете|строго\s+конфиденциально|(?:ответьте\s+только\s+в|перейдем\s+в)\s+(?:whatsapp|telegram|телеграм))\b", 22, "Secrecy or off-channel switching in Russian.", "RU", ("commitment", "liking")),
         TacticPattern(r"\b(?:я\s+вам\s+доверяю|как\s+мы\s+договаривались|по\s+дружески|буду\s+очень\s+благодарен)\b", 15, "Liking, commitment, or reciprocity appeal in Russian.", "RU", ("liking", "commitment", "reciprocity")),
         # EN
         TacticPattern(r"\b(?:do\s+not\s+(?:tell|inform|share\s+with)\s+anyone|keep\s+(?:this|it)\s+(?:strictly\s+)?confidential|between\s+us\s+only|confidential\s+(?:acquisition|matter))\b", 22, "Secrecy pretext isolating target from verification.", "EN", ("commitment", "liking")),

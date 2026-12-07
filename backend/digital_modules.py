@@ -32,9 +32,9 @@ MESSAGE_TEMPLATES: list[tuple[str, str, str, int]] = [
 
 PIG_BUTCHERING_STAGES: list[tuple[str, str]] = [
     ("Stage 1: Accidental Greeting & Rapport", r"\b(?:wrong\s+number|sorry\s+to\s+bother|are\s+you\s+the\s+tour\s+guide|случайно\s+написал|tan[ıi][şs]\s+olaq)\b"),
-    ("Stage 2: Off-Platform Switch (WhatsApp/Telegram)", r"\b(?:add\s+me\s+on\s+(?:whatsapp|telegram)|let'?s\s+talk\s+on\s+(?:telegram|whatsapp)|перейдем\s+в\s+телеграм|whatsapp-a\s+yaz)\b"),
-    ("Stage 3: Secret Trading / Guaranteed Profit", r"\b(?:my\s+uncle\s+teaches|insider\s+node|liquidity\s+mining|usdt\s+platform|garantili\s+g[əe]lir|торговая\s+платформа)\b"),
-    ("Stage 4: Withdrawal Freeze / Tax Extortion", r"\b(?:pay\s+(?:tax|margin|gas\s+fee)\s+to\s+withdraw|frozen\s+withdrawal|налог\s+на\s+вывод|[çc][ıi]xar[ıi][şs]\s*[üu][çc][üu]n\s*vergi)\b"),
+    ("Stage 2: Off-Platform Switch (WhatsApp/Telegram)", r"\b(?:add\s+me\s+on\s+(?:whatsapp|telegram)|let'?s\s+talk\s+on\s+(?:telegram|whatsapp)|reply\s+(?:via|on)\s+(?:telegram|whatsapp)|перейдем\s+в\s+(?:телеграм|telegram)|whatsapp-a\s+yaz|telegram\s+[üu]z[əe]rind[əe]n)\b"),
+    ("Stage 3: Secret Trading / Guaranteed Profit", r"\b(?:my\s+uncle\s+teaches|insider\s+node|liquidity\s+mining|usdt\s+platform|garantili\s+g[əe]lir|торговую\s+платформу|торговая\s+платформа)\b"),
+    ("Stage 4: Withdrawal Freeze / Tax Extortion", r"\b(?:pay\s+(?:\d+%?\s+)?(?:tax|margin|gas\s+fee)\s+to\s+withdraw|withdrawal\s+freeze|frozen\s+withdrawal|налог\s+на\s+вывод|[çc][ıi]xar[ıi][şs]\s*[üu][çc][üu]n\s*vergi)\b"),
 ]
 
 
@@ -94,7 +94,7 @@ def analyze_message(text: str, channel: str = "sms") -> dict[str, Any]:
             codes.append(uf["code"])
             findings.append({**uf, "title": f"[Link] {uf['title']}"})
 
-    final_score = min(100, max(score, round(max_url_score * 0.9)))
+    final_score = min(100, max(score, max_url_score))
     verdict = score_to_verdict(final_score)
     iocs = {
         "urls": [u["url"] for u in url_results],
@@ -154,7 +154,7 @@ def analyze_vishing(transcript: str, claimed_org: str = "", caller_number: str =
     score = pretext["risk_score"]
 
     vishing_patterns = [
-        ("VISHING_CALLBACK_TOAD", r"\b(?:call\s+(?:this|us\s+back|our\s+support)|press\s+1|reference\s+number|callback\s+desk|z[əe]ng\s*edin|перезвоните\s+по\s+номеру)\b", "Callback / TOAD Phishing Prompt", 22),
+        ("VISHING_CALLBACK_TOAD", r"\b(?:call\s+(?:this|us\s+back|our\s+support|our\s+callback)|press\s+1|reference\s+number|callback\s+desk|z[əe]ng\s*edin|позвоните\s+по\s+номеру|перезвоните\s+по\s+номеру)\b", "Callback / TOAD Phishing Prompt", 24),
         ("VISHING_REMOTE_TOOL", r"\b(?:anydesk|teamviewer|ultraviewer|rustdesk|screen\s+share|ekran[ıi]\s*payla[şs]|удаленный\s+доступ)\b", "Remote-Access Tool Installation Request", 28),
         ("VISHING_SECRET_TRANSFER", r"\b(?:safe\s+account|security\s+deposit\s+box|t[əe]hl[üu]k[əe]siz\s*hesab|безопасный\s+счет|резервная\s+ячейка|crypto\s+atm)\b", "Safe-Account Fund Relocation Script", 30),
         ("VISHING_DO_NOT_HANG_UP", r"\b(?:stay\s+on\s+the\s+line|do\s+not\s+hang\s+up|x[əe]td[əe]\s*qal[ıi]n|не\s+кладите\s+трубку)\b", "Call-Isolation ('Do Not Hang Up') Tactic", 20),

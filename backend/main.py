@@ -614,6 +614,17 @@ def api_run_sample(sample_id: str) -> dict[str, Any]:
     raise HTTPException(status_code=400, detail="Unsupported sample module.")
 
 
+@app.get("/api/v1/reports/dashboard/pdf")
+def api_export_dashboard_pdf() -> Response:
+    ov = get_analytics_overview()
+    pdf_bytes = generate_dashboard_pdf(ov, ov.get("recent_scans", []))
+    return Response(
+        content=pdf_bytes,
+        media_type="application/pdf",
+        headers={"Content-Disposition": 'attachment; filename="LureLens-Dashboard-Summary.pdf"'},
+    )
+
+
 @app.get("/api/v1/reports/{scan_id}/pdf")
 def api_export_pdf(scan_id: str) -> Response:
     rec = get_scan(scan_id)
@@ -638,17 +649,6 @@ def api_export_json(scan_id: str) -> JSONResponse:
     return JSONResponse(
         content=report_obj,
         headers={"Content-Disposition": f'attachment; filename="{filename}"'},
-    )
-
-
-@app.get("/api/v1/reports/dashboard/pdf")
-def api_export_dashboard_pdf() -> Response:
-    ov = get_analytics_overview()
-    pdf_bytes = generate_dashboard_pdf(ov, ov.get("recent_scans", []))
-    return Response(
-        content=pdf_bytes,
-        media_type="application/pdf",
-        headers={"Content-Disposition": 'attachment; filename="LureLens-Dashboard-Summary.pdf"'},
     )
 
 
