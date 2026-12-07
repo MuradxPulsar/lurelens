@@ -30,6 +30,7 @@ jobs:
         run: |
           pyinstaller --noconfirm --clean --onefile --noconsole `
             --name lurelens-engine `
+            --icon electron/icon.ico `
             --distpath dist-engine `
             --paths backend `
             --add-data "frontend/dist;frontend/dist" `

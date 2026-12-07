@@ -1,6 +1,6 @@
 {
   "name": "lurelens-desktop",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "LureLens by CaspCore — Local-First Social Engineering Detection & Defense Desktop App",
   "main": "main.js",
   "author": "CaspCore",
@@ -34,7 +34,6 @@
     ],
     "win": {
       "icon": "icon.ico",
-      "signAndEditExecutable": false,
       "target": [
         {
           "target": "nsis",

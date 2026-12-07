@@ -1,12 +1,12 @@
 {
   "name": "lurelens",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "LureLens by CaspCore — Local-First Social Engineering Detection & Prevention Platform",
   "scripts": {
     "dev": "powershell -ExecutionPolicy Bypass -Command \"Start-Process .\\.venv\\Scripts\\python.exe backend\\main.py; npm --prefix frontend run dev\"",
     "build": "npm --prefix frontend run build",
-    "package": "powershell -ExecutionPolicy Bypass -Command \"npm --prefix frontend run build; .\\.venv\\Scripts\\pyinstaller.exe --noconfirm --clean --onefile --noconsole --name lurelens-engine --distpath dist-engine --paths backend --add-data 'frontend/dist;frontend/dist' --add-data 'samples;samples' --hidden-import uvicorn.logging --hidden-import uvicorn.loops --hidden-import uvicorn.loops.auto --hidden-import uvicorn.protocols --hidden-import uvicorn.protocols.http --hidden-import uvicorn.protocols.http.auto --hidden-import uvicorn.lifespan --hidden-import uvicorn.lifespan.on backend/main.py; npm --prefix electron run package\"",
+    "package": "powershell -ExecutionPolicy Bypass -Command \"npm --prefix frontend run build; .\\.venv\\Scripts\\pyinstaller.exe --noconfirm --clean --onefile --noconsole --name lurelens-engine --icon electron/icon.ico --distpath dist-engine --paths backend --add-data 'frontend/dist;frontend/dist' --add-data 'samples;samples' --hidden-import uvicorn.logging --hidden-import uvicorn.loops --hidden-import uvicorn.loops.auto --hidden-import uvicorn.protocols --hidden-import uvicorn.protocols.http --hidden-import uvicorn.protocols.http.auto --hidden-import uvicorn.lifespan --hidden-import uvicorn.lifespan.on backend/main.py; npm --prefix electron run package\"",
     "test": "powershell -ExecutionPolicy Bypass -Command \".\\.venv\\Scripts\\pytest.exe backend\\tests\\test_lurelens.py -v; .\\.venv\\Scripts\\python.exe eval\\evaluate.py\""
   }
 }
