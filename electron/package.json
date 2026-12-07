@@ -1,0 +1,63 @@
+{
+  "name": "lurelens-desktop",
+  "version": "1.0.0",
+  "description": "LureLens by CaspCore — Local-First Social Engineering Detection & Defense Desktop App",
+  "main": "main.js",
+  "author": "CaspCore",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "package": "electron-builder --win nsis portable"
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.caspcore.lurelens",
+    "productName": "LureLens",
+    "copyright": "Copyright © 2026 CaspCore",
+    "directories": {
+      "output": "../release"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "icon.ico",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../dist-engine/lurelens-engine.exe",
+        "to": "engine/lurelens-engine.exe"
+      }
+    ],
+    "win": {
+      "icon": "icon.ico",
+      "signAndEditExecutable": false,
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        },
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "LureLens",
+      "installerIcon": "icon.ico",
+      "uninstallerIcon": "icon.ico",
+      "artifactName": "LureLens-Setup-${version}.exe"
+    },
+    "portable": {
+      "artifactName": "LureLens-${version}-portable.exe"
+    }
+  }
+}

@@ -674,7 +674,22 @@ if FRONTEND_DIST.exists():
 
 
 if __name__ == "__main__":
+    import os
     import uvicorn
 
+    if getattr(sys, "frozen", False):
+        log_dir = Path(os.environ.get("LOCALAPPDATA", str(Path.home()))) / "LureLens"
+        log_dir.mkdir(parents=True, exist_ok=True)
+        log_file = open(log_dir / "engine.log", "a", encoding="utf-8")
+        if sys.stdout is None:
+            sys.stdout = log_file
+        if sys.stderr is None:
+            sys.stderr = log_file
+
     init_db()
-    uvicorn.run(app, host="127.0.0.1", port=8742, log_level="info")
+    uvicorn.run(
+        app,
+        host="127.0.0.1",
+        port=8742,
+        log_config=None if getattr(sys, "frozen", False) else uvicorn.config.LOGGING_CONFIG,
+    )

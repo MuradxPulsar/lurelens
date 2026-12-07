@@ -7,13 +7,24 @@ import json
 import os
 import secrets
 import sqlite3
+import sys
 import uuid
 from datetime import datetime, timezone
+from pathlib import Path
 from typing import Any
 
 from privacy import mask_object_pii, mask_sensitive_text
 
-DB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "lurelens.db")
+
+def _default_db_path() -> str:
+    if getattr(sys, "frozen", False):
+        app_dir = Path(os.environ.get("LOCALAPPDATA", str(Path.home()))) / "LureLens"
+        app_dir.mkdir(parents=True, exist_ok=True)
+        return str(app_dir / "lurelens.db")
+    return os.path.join(os.path.dirname(os.path.abspath(__file__)), "lurelens.db")
+
+
+DB_PATH = _default_db_path()
 
 DEFAULT_SETTINGS: dict[str, Any] = {
     "language": "en",
