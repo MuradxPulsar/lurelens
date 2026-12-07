@@ -1,0 +1,23 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.db
+.pytest_cache/
+dist-engine/
+build/
+*.spec
+
+# Node / Frontend / Electron
+node_modules/
+frontend/node_modules/
+frontend/dist/
+electron/node_modules/
+release/
+*.log
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
