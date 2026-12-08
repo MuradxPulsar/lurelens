@@ -10,7 +10,7 @@
 
 2. **Document Format Compliance:**
    - **Word (`.docx`):** Expanded AzTU-style multi-section academic paper strictly in Azerbaijani (`Xülasə`, `1. GİRİŞ` (`1.1`, `1.2`, `1.3`), `2.` Cialdini & psychological mechanisms, `3.` attack taxonomy, `4.` comparative table `Cədvəl 1`, `5.` technical analysis `5.1`–`5.3`, `6.` experimental evaluation on `n=120`, `7.` risk mitigation, `8. NƏTİCƏ`), `2.0 cm` margins, `Times New Roman 12pt`, `1.5` line spacing, `1.0 cm` body indent, hyperlinked TOC and `(bax: Əlavə 1–4)` links, `15` peer-reviewed books & journal articles in `ƏDƏBİYYAT` (zero websites), and 4 visual appendices in `ƏLAVƏLƏR`.
-   - **PowerPoint (`.pptx`):** Clean white minimal academic design (`14` slides <= `15` limit), includes `Plan`, `Giriş`, `Nəticə`, slide numbers (`1 / 14` – `14 / 14`) on every slide, real UI screenshots with detailed plain-language Azerbaijani explanations.
+   - **PowerPoint (`.pptx`):** Clean white minimal AzTU academic design (`15` slides <= `15` limit), aligned with the expanded `.docx` sections (`Plan`, `1. Giriş`, psychological foundations, 17-vector taxonomy, comparative table `Cədvəl 1`, architecture, 7 real UI screenshots + confusion matrix with thorough Azerbaijani explanations, mitigation roadmap, `Nəticə`, and `[1]`–`[15]` scholarly references), with slide numbers (`1 / 15` – `15 / 15`) on every slide.
 
 3. **Bibliographic Details (`[VERIFY]` edition/DOI formatting per department preference):**
    - `[1]` Cialdini (2006) vs 2021 revised edition.
