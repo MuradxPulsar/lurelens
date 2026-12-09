@@ -170,7 +170,7 @@ export function SettingsView({
               </tr>
               <tr>
                 <th className="px-4 py-2.5 font-medium text-inkSecondary">Version</th>
-                <td className="px-4 py-2.5 font-data text-xs text-inkPrimary">1.1.0</td>
+                <td className="px-4 py-2.5 font-data text-xs text-inkPrimary">1.2.0</td>
               </tr>
               <tr>
                 <th className="px-4 py-2.5 font-medium text-inkSecondary">Local endpoint</th>

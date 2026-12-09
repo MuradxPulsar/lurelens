@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from "react";
 import { tr, type UiLang } from "../i18n";
 import type { BaseModuleResult, ScanRecord } from "../types";
+import { CaspCard } from "./CaspCard";
 import { HighlightedText } from "./HighlightedText";
 import { VerdictHeader } from "./VerdictHeader";
 import { CialdiniRadar } from "./animations/CialdiniRadar";
@@ -58,12 +59,12 @@ export function FiveLayerResult({
       </div>
 
       {layers && (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-[6px] border border-borderSubtle bg-surface px-4 py-2.5 text-xs text-inkSecondary">
+        <CaspCard className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 text-xs text-inkSecondary">
           <span>{layers.verdict.explanation}</span>
           <span className="font-data text-inkPrimary">
             Confidence: {layers.verdict.confidence}% ({layers.verdict.confidence_label})
           </span>
-        </div>
+        </CaspCard>
       )}
 
       {/* Layer 1: Detection & technical indicators */}
@@ -96,14 +97,16 @@ export function FiveLayerResult({
 
       {/* Layer 2: Manipulation map + Highlighted text */}
       {layers && (
-        <section className="space-y-4 border-t border-borderSubtle pt-5">
-          <h2 className="text-[14px] font-medium text-inkPrimary">{tr(lang, "layer_manipulation")}</h2>
-          <CialdiniRadar
-            principles={layers.manipulation_map.principles}
-            labels={layers.manipulation_map.principle_labels}
-            animationsEnabled={animationsEnabled}
-          />
-        </section>
+        <CaspCard className="p-4 space-y-4">
+          <h2 className="text-[14px] font-semibold tracking-[-0.01em] text-inkPrimary">{tr(lang, "layer_manipulation")}</h2>
+          <div className="casp-graph-stage rounded-[10px] border border-white/[0.07] p-3">
+            <CialdiniRadar
+              principles={layers.manipulation_map.principles}
+              labels={layers.manipulation_map.principle_labels}
+              animationsEnabled={animationsEnabled}
+            />
+          </div>
+        </CaspCard>
       )}
 
       {analyzedText && (

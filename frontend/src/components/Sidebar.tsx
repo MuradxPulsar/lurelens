@@ -49,51 +49,86 @@ const NAV_ITEMS: Array<{
   { id: "settings", key: "nav_settings", icon: Settings },
 ];
 
+/**
+ * Ported directly from TraceGraph's 68px vertical icon rail (`Sidebar.tsx`):
+ * dark obsidian rail `#07090E`, Caspian active bar `#2388F5`, press scale-down,
+ * and hover tooltips on the right edge.
+ */
 export function Sidebar({ activeTab, onSelectTab, apiOnline, lang }: SidebarProps) {
   return (
-    <aside className="flex h-full w-[220px] shrink-0 flex-col border-r border-borderSubtle bg-surface">
-      <div className="flex h-14 items-center gap-2.5 border-b border-borderSubtle px-4">
-        <CaspCoreMark size={20} />
-        <span className="text-[14px] font-medium text-inkPrimary">LureLens</span>
+    <aside
+      aria-label="Primary navigation"
+      className="flex h-full w-[68px] shrink-0 flex-col items-center justify-between border-r border-white/[0.09] bg-[#07090E] py-4 select-none"
+    >
+      <div className="flex flex-col items-center">
+        <button
+          type="button"
+          onClick={() => onSelectTab("overview")}
+          data-testid="app-logo-caspcore"
+          title="LureLens by CaspCore"
+          aria-label="LureLens by CaspCore"
+          className="mb-5 flex h-10 w-10 items-center justify-center rounded-[10px] border border-white/[0.1] bg-[#0C1018] transition-colors duration-200 hover:border-[#2388F5]/55"
+        >
+          <CaspCoreMark size={24} />
+        </button>
+
+        <nav className="flex flex-col items-center gap-2">
+          {NAV_ITEMS.map((item) => {
+            const Icon = item.icon;
+            const active = activeTab === item.id;
+            const label = tr(lang, item.key);
+            return (
+              <div key={item.id} className="group relative flex items-center">
+                <button
+                  type="button"
+                  data-testid={`nav-${item.id}`}
+                  aria-label={label}
+                  aria-current={active ? "page" : undefined}
+                  onClick={() => onSelectTab(item.id)}
+                  className={`relative flex h-10 w-10 items-center justify-center rounded-[10px] border transition-[color,background-color,border-color,transform] duration-150 active:scale-[0.96] ${
+                    active
+                      ? "border-[#2388F5]/55 bg-[#1677D2]/16 text-[#F4F6FA]"
+                      : "border-transparent text-[#8B94A7] hover:border-white/[0.09] hover:bg-white/[0.04] hover:text-[#F4F6FA]"
+                  }`}
+                >
+                  {active && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute -left-[13px] h-5 w-[2px] rounded-r bg-[#2388F5]"
+                    />
+                  )}
+                  <Icon className="h-[18px] w-[18px]" />
+                </button>
+                <span
+                  role="tooltip"
+                  className="pointer-events-none absolute left-[52px] z-50 whitespace-nowrap rounded-[6px] border border-white/[0.12] bg-[#0C1018] px-2.5 py-1 text-[11px] font-medium text-[#F4F6FA] opacity-0 shadow-lg transition-opacity duration-150 group-hover:opacity-100"
+                >
+                  {label}
+                </span>
+              </div>
+            );
+          })}
+        </nav>
       </div>
 
-      <nav className="flex-1 space-y-0.5 overflow-y-auto px-2 py-3" aria-label="Primary navigation">
-        {NAV_ITEMS.map((item) => {
-          const Icon = item.icon;
-          const active = activeTab === item.id;
-          return (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => onSelectTab(item.id)}
-              aria-current={active ? "page" : undefined}
-              className={`relative flex w-full items-center gap-2.5 rounded-[4px] px-3 py-2 text-left text-[13px] font-medium transition-colors ${
-                active
-                  ? "bg-raised text-inkPrimary"
-                  : "text-inkSecondary hover:bg-raised/60 hover:text-inkPrimary"
-              }`}
-            >
-              {active && (
-                <span
-                  aria-hidden="true"
-                  className="absolute left-0 top-1.5 bottom-1.5 w-[2px] rounded-r bg-accent"
-                />
-              )}
-              <Icon className={`h-4 w-4 shrink-0 ${active ? "text-accent" : "text-inkMuted"}`} />
-              <span className="truncate">{tr(lang, item.key)}</span>
-            </button>
-          );
-        })}
-      </nav>
-
-      <div className="border-t border-borderSubtle px-4 py-3">
-        <div className="flex items-center gap-2 text-xs text-inkSecondary">
+      <div className="group relative flex items-center justify-center pt-3">
+        <div
+          className="flex h-8 w-8 items-center justify-center rounded-[8px] border border-white/[0.08] bg-[#0C1018]"
+          aria-label={tr(lang, apiOnline ? "engine_online" : "engine_offline")}
+        >
           <span
             aria-hidden="true"
-            className={`h-2 w-2 rounded-full ${apiOnline ? "bg-sevClean" : "bg-sevCritical"}`}
+            className={`h-2 w-2 rounded-full ${
+              apiOnline ? "bg-[#00FFAA]" : "bg-[#EF4444]"
+            }`}
           />
-          <span>{tr(lang, apiOnline ? "engine_online" : "engine_offline")}</span>
         </div>
+        <span
+          role="tooltip"
+          className="pointer-events-none absolute left-[52px] z-50 whitespace-nowrap rounded-[6px] border border-white/[0.12] bg-[#0C1018] px-2.5 py-1 text-[11px] font-medium text-[#F4F6FA] opacity-0 shadow-lg transition-opacity duration-150 group-hover:opacity-100"
+        >
+          {tr(lang, apiOnline ? "engine_online" : "engine_offline")}
+        </span>
       </div>
     </aside>
   );

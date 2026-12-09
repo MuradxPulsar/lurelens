@@ -1,7 +1,10 @@
 @import "@fontsource/inter/400.css";
 @import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
 @import "@fontsource/jetbrains-mono/400.css";
 @import "@fontsource/jetbrains-mono/500.css";
+@import "@fontsource/jetbrains-mono/600.css";
 
 @tailwind base;
 @tailwind components;
@@ -10,19 +13,23 @@
 @layer base {
   :root {
     color-scheme: dark;
-    --bg-canvas: #0B0E14;
-    --bg-surface: #11151C;
-    --bg-raised: #161B24;
-    --border-subtle: #222A36;
-    --text-primary: #E6EAF0;
-    --text-secondary: #9AA4B2;
-    --text-muted: #667085;
-    --accent: #3B82F6;
-    --accent-hover: #2563EB;
+    --bg-canvas: #050608;
+    --bg-surface: #0C1018;
+    --bg-raised: #121824;
+    --border-subtle: rgba(255, 255, 255, 0.09);
+    --text-primary: #F4F6FA;
+    --text-secondary: #8B94A7;
+    --text-muted: #64748B;
+    --accent: #1677D2;
+    --accent-hover: #2388F5;
     --sev-critical: #EF4444;
     --sev-high: #F59E0B;
     --sev-suspicious: #EAB308;
-    --sev-clean: #22C55E;
+    --sev-clean: #00FFAA;
+  }
+
+  * {
+    border-color: rgba(255, 255, 255, 0.09);
   }
 
   html,
@@ -32,17 +39,25 @@
     width: 100%;
     margin: 0;
     padding: 0;
-    background-color: var(--bg-canvas);
-    color: var(--text-primary);
-    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    background-color: #050608;
+    color: #F4F6FA;
+    font-family:
+      "Inter",
+      system-ui,
+      -apple-system,
+      sans-serif;
     font-size: 13px;
     font-weight: 400;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    overflow: hidden;
   }
 
-  * {
-    border-color: var(--border-subtle);
+  img,
+  svg {
+    shape-rendering: geometricPrecision;
   }
 
   button:focus-visible,
@@ -50,17 +65,18 @@
   input:focus-visible,
   textarea:focus-visible,
   select:focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid #3B9EFF;
     outline-offset: 2px;
   }
 }
 
-.font-data {
+.font-data,
+.font-forensic {
   font-family: "JetBrains Mono", Consolas, monospace;
   font-variant-numeric: tabular-nums;
 }
 
-/* Reused & adapted from TraceGraph */
+/* Reused & ported verbatim from TraceGraph */
 @keyframes cc-mini-spin3d {
   from {
     transform: perspective(140px) rotateX(18deg) rotateZ(-8deg) rotateY(0deg);
@@ -73,6 +89,97 @@
 .cc-mini-spin3d {
   animation: cc-mini-spin3d 1.5s linear infinite;
   transform-style: preserve-3d;
+}
+
+/* CaspCore Deep Obsidian Workspace Texture (fine dot-grid + subtle Caspian contour wave) */
+.caspcore-workspace-bg {
+  background-color: #050608;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1440' height='720' viewBox='0 0 1440 720' fill='none'%3E%3Cpath d='M-60 510C220 420 440 590 730 495C1020 400 1220 555 1500 465' stroke='%232388F5' stroke-opacity='0.055' stroke-width='1.1'/%3E%3Cpath d='M-60 565C240 475 460 635 750 545C1040 455 1235 600 1500 515' stroke='%233B9EFF' stroke-opacity='0.04' stroke-width='1'/%3E%3Cpath d='M-60 620C260 535 480 680 770 595C1060 510 1250 645 1500 570' stroke='%23FFFFFF' stroke-opacity='0.025' stroke-width='1'/%3E%3C/svg%3E");
+  background-size:
+    28px 28px,
+    cover;
+  background-position:
+    0 0,
+    center bottom;
+  background-repeat: repeat, no-repeat;
+}
+
+@layer components {
+  /* CaspCore Executive Glass Panel with Mouse-Tracking Spotlight Illumination & Subtle 3D Depth */
+  .casp-surface {
+    position: relative;
+    background: linear-gradient(180deg, rgba(13, 17, 24, 0.94) 0%, rgba(8, 10, 15, 0.98) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.06),
+      0 14px 36px -18px rgba(0, 0, 0, 0.78);
+    transition:
+      border-color 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    overflow: hidden;
+  }
+
+  .casp-surface::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      420px circle at var(--mx, 50%) var(--my, 0%),
+      rgba(35, 136, 245, 0.1),
+      transparent 60%
+    );
+    opacity: 0;
+    transition: opacity 0.28s ease;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .casp-surface > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .casp-surface:hover::before {
+    opacity: 1;
+  }
+
+  .casp-surface:hover {
+    border-color: rgba(59, 158, 255, 0.24);
+  }
+}
+
+/* Faint ambient Caspian contour stage behind Graphs & Radar */
+.casp-graph-stage {
+  background-color: #06080D;
+  background-image:
+    radial-gradient(64% 55% at 50% 48%, rgba(22, 119, 210, 0.075) 0%, transparent 72%),
+    radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1100' height='460' viewBox='0 0 1100 460' fill='none'%3E%3Cpath d='M-20 310C190 250 380 365 590 295C800 225 940 340 1120 270' stroke='%232388F5' stroke-opacity='0.08' stroke-width='1'/%3E%3Cpath d='M-20 355C210 295 400 405 610 340C820 275 955 385 1120 318' stroke='%233B9EFF' stroke-opacity='0.055' stroke-width='1'/%3E%3C/svg%3E");
+  background-size:
+    100% 100%,
+    22px 22px,
+    cover;
+  background-position:
+    center,
+    0 0,
+    center bottom;
+  background-repeat: no-repeat, repeat, no-repeat;
+}
+
+@keyframes ghost-pulse {
+  0%,
+  100% {
+    border-color: rgba(245, 158, 11, 0.85);
+  }
+  50% {
+    border-color: rgba(245, 158, 11, 0.35);
+  }
+}
+
+.ghost-node-pulse {
+  animation: ghost-pulse 2.4s ease-in-out infinite;
 }
 
 @keyframes ll-scan-sweep {
@@ -118,7 +225,8 @@
 }
 
 @keyframes ll-pulse-subtle {
-  0%, 100% {
+  0%,
+  100% {
     opacity: 0.55;
   }
   50% {
@@ -132,6 +240,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .cc-mini-spin3d,
+  .ghost-node-pulse,
   .ll-scan-bar,
   .ll-page-enter,
   .ll-hl-reveal,
@@ -139,9 +248,14 @@
     animation: none !important;
     transition: none !important;
   }
+  .casp-surface,
+  .casp-surface::before {
+    transition: none !important;
+  }
 }
 
 html[data-reduced-motion="true"] .cc-mini-spin3d,
+html[data-reduced-motion="true"] .ghost-node-pulse,
 html[data-reduced-motion="true"] .ll-scan-bar,
 html[data-reduced-motion="true"] .ll-page-enter,
 html[data-reduced-motion="true"] .ll-hl-reveal,
@@ -150,17 +264,23 @@ html[data-reduced-motion="true"] .ll-ambient-pulse {
   transition: none !important;
 }
 
+html[data-reduced-motion="true"] .casp-surface,
+html[data-reduced-motion="true"] .casp-surface::before {
+  transition: none !important;
+}
+
+/* TraceGraph dark workstation scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--bg-canvas);
+  background: #050608;
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--border-subtle);
-  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.13);
+  border-radius: 99px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  background: rgba(59, 158, 255, 0.35);
 }

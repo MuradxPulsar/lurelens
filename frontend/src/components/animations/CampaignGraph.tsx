@@ -50,7 +50,7 @@ export function CampaignGraph({ graph, animationsEnabled = true }: CampaignGraph
 
   return (
     <div className="space-y-2">
-      <div className="overflow-x-auto rounded-[6px] border border-borderSubtle bg-surface p-3">
+      <div className="casp-graph-stage overflow-x-auto rounded-[12px] border border-white/[0.09] p-3">
         <svg viewBox="0 0 900 280" className="h-[260px] w-full min-w-[660px]">
           {visibleEdges.map((e, i) => {
             const s = positions.get(e.source);

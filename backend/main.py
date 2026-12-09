@@ -286,7 +286,7 @@ async def lifespan(_app: FastAPI):
 app = FastAPI(
     title="LureLens by CaspCore API",
     description="Local-First Social Engineering Detection, Prevention & Defense Platform",
-    version="1.1.0",
+    version="1.2.0",
     lifespan=lifespan,
 )
 
@@ -328,7 +328,7 @@ def health_check() -> dict[str, Any]:
     return {
         "status": "ok",
         "service": "LureLens by CaspCore",
-        "version": "1.1.0",
+        "version": "1.2.0",
         "frontend_built": (FRONTEND_DIST / "index.html").exists(),
     }
 

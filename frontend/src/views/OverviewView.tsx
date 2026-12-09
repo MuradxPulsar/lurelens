@@ -1,4 +1,5 @@
 import { getDashboardPdfUrl } from "../api";
+import { CaspCard } from "../components/CaspCard";
 import { formatVerdictLabel, verdictChipClasses } from "../components/VerdictHeader";
 import { tr, type UiLang } from "../i18n";
 import type { AnalyticsOverview, ScanRecord, Verdict } from "../types";
@@ -36,39 +37,39 @@ export function OverviewView({
   const timeline = analytics?.timeline ?? [];
 
   return (
-    <div className="space-y-8 ll-page-enter">
-      {/* 1. Stat row */}
+    <div className="space-y-8">
+      {/* 1. TraceGraph glass spotlight KPI cards */}
       <section aria-label="Key metrics">
-        <div className="grid grid-cols-2 divide-y divide-borderSubtle rounded-[6px] border border-borderSubtle bg-surface sm:grid-cols-4 sm:divide-x sm:divide-y-0">
-          <div className="px-5 py-4">
-            <div className="text-xs text-inkSecondary">{tr(lang, "total_cases")}</div>
-            <div className="mt-1 text-2xl font-medium text-inkPrimary tabular-nums">{total}</div>
-          </div>
-          <div className="px-5 py-4">
-            <div className="text-xs text-inkSecondary">{tr(lang, "flagged")}</div>
-            <div className="mt-1 text-2xl font-medium text-inkPrimary tabular-nums">{flagged}</div>
-          </div>
-          <div className="px-5 py-4">
-            <div className="text-xs text-inkSecondary">{tr(lang, "critical")}</div>
-            <div className="mt-1 text-2xl font-medium text-sevCritical tabular-nums">{critical}</div>
-          </div>
-          <div className="px-5 py-4">
-            <div className="text-xs text-inkSecondary">{tr(lang, "mean_risk")}</div>
-            <div className="mt-1 text-2xl font-medium text-inkPrimary tabular-nums">{avgScore}</div>
-          </div>
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+          <CaspCard className="px-5 py-4">
+            <div className="text-xs font-medium text-inkSecondary">{tr(lang, "total_cases")}</div>
+            <div className="mt-1.5 text-2xl font-semibold tracking-tight text-inkPrimary tabular-nums">{total}</div>
+          </CaspCard>
+          <CaspCard className="px-5 py-4">
+            <div className="text-xs font-medium text-inkSecondary">{tr(lang, "flagged")}</div>
+            <div className="mt-1.5 text-2xl font-semibold tracking-tight text-inkPrimary tabular-nums">{flagged}</div>
+          </CaspCard>
+          <CaspCard className="px-5 py-4">
+            <div className="text-xs font-medium text-inkSecondary">{tr(lang, "critical")}</div>
+            <div className="mt-1.5 text-2xl font-semibold tracking-tight text-sevCritical tabular-nums">{critical}</div>
+          </CaspCard>
+          <CaspCard className="px-5 py-4">
+            <div className="text-xs font-medium text-inkSecondary">{tr(lang, "mean_risk")}</div>
+            <div className="mt-1.5 text-2xl font-semibold tracking-tight text-[#3B9EFF] tabular-nums">{avgScore}</div>
+          </CaspCard>
         </div>
       </section>
 
       {/* 2. Recent cases */}
       <section aria-label="Recent cases">
         <div className="mb-3 flex items-center justify-between">
-          <h2 className="text-[14px] font-medium text-inkPrimary">{tr(lang, "recent_cases")}</h2>
+          <h2 className="text-[14px] font-semibold tracking-[-0.01em] text-inkPrimary">{tr(lang, "recent_cases")}</h2>
           {total > 0 && (
             <a
               href={getDashboardPdfUrl()}
               target="_blank"
               rel="noreferrer"
-              className="text-xs text-accent hover:underline"
+              className="text-xs text-[#3B9EFF] hover:underline"
             >
               {tr(lang, "export_dashboard_pdf")}
             </a>
@@ -76,18 +77,18 @@ export function OverviewView({
         </div>
 
         {recent.length === 0 ? (
-          <div className="flex flex-wrap items-center justify-between gap-4 rounded-[6px] border border-borderSubtle bg-surface px-5 py-6">
+          <CaspCard className="flex flex-wrap items-center justify-between gap-4 px-5 py-6">
             <p className="ll-ambient-pulse text-[13px] text-inkSecondary">{tr(lang, "empty_cases")}</p>
             <button
               type="button"
               onClick={onPrimaryAction}
-              className="rounded-[6px] bg-accent px-3.5 py-2 text-[13px] font-medium text-white hover:bg-accentHover"
+              className="rounded-[10px] border border-[#3B9EFF]/35 bg-[#1677D2] px-3.5 py-2 text-[13px] font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] hover:bg-[#2388F5]"
             >
               {tr(lang, "analyze_artifact")}
             </button>
-          </div>
+          </CaspCard>
         ) : (
-          <div className="overflow-x-auto rounded-[6px] border border-borderSubtle bg-surface">
+          <CaspCard className="overflow-x-auto">
             <table className="w-full text-left text-[13px]">
               <thead>
                 <tr className="border-b border-borderSubtle text-xs font-medium text-inkSecondary">
@@ -134,14 +135,14 @@ export function OverviewView({
                 ))}
               </tbody>
             </table>
-          </div>
+          </CaspCard>
         )}
       </section>
 
       {/* 3. Verdict distribution and MITRE techniques */}
-      <section className="grid grid-cols-1 gap-8 border-t border-borderSubtle pt-6 lg:grid-cols-2">
-        <div>
-          <h2 className="mb-3 text-[14px] font-medium text-inkPrimary">
+      <section className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <CaspCard className="p-5">
+          <h2 className="mb-3 text-[14px] font-semibold tracking-[-0.01em] text-inkPrimary">
             {tr(lang, "verdict_distribution")}
           </h2>
           <div className="space-y-3">
@@ -161,10 +162,10 @@ export function OverviewView({
               );
             })}
           </div>
-        </div>
+        </CaspCard>
 
-        <div>
-          <h2 className="mb-3 text-[14px] font-medium text-inkPrimary">
+        <CaspCard className="p-5">
+          <h2 className="mb-3 text-[14px] font-semibold tracking-[-0.01em] text-inkPrimary">
             {tr(lang, "mitre_techniques")}
           </h2>
           {mitreList.length === 0 ? (
@@ -180,14 +181,14 @@ export function OverviewView({
                       <span className="font-data text-inkPrimary">{m.count}</span>
                     </div>
                     <div className="h-1 w-full overflow-hidden rounded-full bg-raised">
-                      <div className="h-full bg-inkSecondary" style={{ width: `${pct}%` }} />
+                      <div className="h-full bg-[#3B9EFF]" style={{ width: `${pct}%` }} />
                     </div>
                   </div>
                 );
               })}
             </div>
           )}
-        </div>
+        </CaspCard>
       </section>
 
       {/* Organization Mode: Department Targeting & Timeline */}
